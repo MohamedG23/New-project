@@ -3,13 +3,14 @@ import { div, label, map } from "motion/react-client";
 import { useEffect, useState } from "react";
 import Categories from "../Components/Categories";
 import Proudects from "../Components/Proudects";
+import { selectcategory } from "..";
 
 export default function Home() {
   const [category, setcategory] = useState([]);
   const [search, setsearch] = useState("");
   const [view, setview] = useState([]);
-
   const [proudect, setproudect] = useState([]);
+  const { value , setcategorys} = selectcategory();
 
   useEffect(() => {
     let final = category.filter((el) =>
@@ -26,20 +27,47 @@ export default function Home() {
     axios.get(url1, { params: { populate: "*" } }).then((res) => {
       setcategory(res.data.data);
       setview(res.data.data);
+    });
 
-      //this for proudect api category
+    //this for api category
+    let domain2 = "http://localhost:1337";
+    let endpoint2 = "/api/categories";
+    let url2 = domain2 + endpoint2;
+    axios.get(url2, { params: { populate: "*" } }).then((res) => {
+      setproudect(res.data.data);
+    });
+  }, []);
 
+  useEffect(() => {
+    if (value) {
       let domain = "http://localhost:1337";
-      let endpoint = "/api/categories";
-      let url2 = domain + endpoint;
+      let endpoint = "/api/nameofcategories/";
+      let url = domain + endpoint + value;
+      axios
+        .get(url, {
+          params: {
+            populate: {
+              categories: {
+                populate: "*",
+              },
+            },
+          },
+        })
+        .then((res) => {
+          setproudect(res.data.data.categories);
+          console.log(res.data.data.categories);
+        });
+    } else {
+      let domain2 = "http://localhost:1337";
+      let endpoint2 = "/api/categories";
+      let url2 = domain2 + endpoint2;
       axios.get(url2, { params: { populate: "*" } }).then((res) => {
         setproudect(res.data.data);
       });
-    });
-  }, []);
+    }
+  }, [value]);
   return (
-    <div className="flex py-5 ">
-      
+    <div className="flex flex-col md:flex-row items-center md:items-start py-5 ">
       <details
         className="collapse bg-base-100 border border-base-300 w-[256px]"
         name="my-accordion-det-1"
@@ -71,6 +99,18 @@ export default function Home() {
               placeholder="Search"
             />
           </label>
+
+          <div className="w-full">
+            <label className="flex gap-3 items-center w-full">
+              <input
+                onChange={() => setcategorys()}
+                type="radio"
+                name="filter"
+              />
+              All Categories
+            </label>
+          </div>
+
           {view?.map((el) => (
             <Categories key={el.documentId} categorys={el} />
           ))}
@@ -79,9 +119,9 @@ export default function Home() {
 
       <div className=" p-4 grow">
         <h1 className="pb-4">Available Products:</h1>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {proudect?.map((el) => (
-            <Proudects key={el.documentId} Prodect= {el}/>
+            <Proudects key={el.documentId} Prodect={el} />
           ))}
         </div>
       </div>
