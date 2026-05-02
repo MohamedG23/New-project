@@ -5,7 +5,7 @@ import { FaTiktok } from "react-icons/fa6";
 
 export default function Footer() {
   return (
-    <div className="bg-black py-10 text-center" >
+    <div className="bg-black mt-4 py-10 text-center" >
 
         <div className=" text-gray-500 font-myfont flex flex-col md:flex-row items-center gap-5 justify-around ">
         <div className=" flex flex-col gap-4 md:w-[384px]">

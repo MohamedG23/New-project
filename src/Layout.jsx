@@ -14,7 +14,7 @@ export default function Layout() {
   return (
     <div className="flex justify-center">
       <div className="container py-3">
-        <div className="flex items-center justify-between gap-3 pb-2 border-b-1 border-black">
+        <div className="flex items-center justify-between gap-3 pb-2 mb-4 border-b-1 border-black">
           <img src="Logo.png" alt="img" />
 
           <label className="input">
